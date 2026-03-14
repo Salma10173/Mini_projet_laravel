@@ -10,13 +10,11 @@ class PostController extends Controller
 {
     use AuthorizesRequests;
 
-    // Afficher tous les posts
     public function index(){
         $posts = Post::latest()->get();
         return view('posts.index', compact('posts'));
     }
 
-    // Ajouter post
     public function store(Request $r){
         $r->validate([
             'content' => 'required|string'
@@ -29,12 +27,10 @@ class PostController extends Controller
         return back();
     }
 
-    // Editer post
     public function edit(Post $post){
         return view('posts.edit', compact('post'));
     }
 
-    // Mettre à jour post
     public function update(Request $r, Post $post)
     {
         if(session('user_id') !== $post->user_id){
@@ -52,7 +48,6 @@ class PostController extends Controller
         return redirect('/posts');
     }
 
-    // Supprimer post ✅
     public function destroy(Post $post)
     {
         if(session('user_id') !== $post->user_id){

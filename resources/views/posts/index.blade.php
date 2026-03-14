@@ -7,7 +7,6 @@
 
 <h2>All Posts</h2>
 
-{{-- Form ajouter post --}}
 <form method="POST" action="/posts">
     @csrf
     <textarea name="content" placeholder="Write something..."></textarea>
@@ -17,11 +16,9 @@
 
 <hr>
 
-{{-- Affichage posts --}}
 @foreach($posts as $post)
     <p>{{ $post->content }}</p>
 
-    {{-- Delete فقط لمالك post --}}
     @if($post->user_id == session('user_id'))
         <form method="POST" action="/posts/{{ $post->id }}">
             @csrf

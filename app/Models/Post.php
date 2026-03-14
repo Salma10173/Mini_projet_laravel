@@ -15,12 +15,10 @@ class Post extends Model
         return $this->hasMany(Like::class);
     }
 
-    // Check if current user liked the post
     public function isLiked(){
         return $this->likes()->where('user_id', session('user_id'))->exists();
     }
 
-    // Count likes
     public function likeCount(){
         return $this->likes()->count();
     }
